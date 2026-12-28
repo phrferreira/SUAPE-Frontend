@@ -1,0 +1,27 @@
+.cartao {
+  padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 28px) 8px;
+  border-radius: var(--canto-cartao);
+  background: var(--branco);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 20px;
+  padding-bottom: 8px;
+}
+.topo h2 {
+  font: 700 25px/1.15 var(--fonte-titulo);
+}
+
+.acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.falha {
+  padding-bottom: 8px;
+}

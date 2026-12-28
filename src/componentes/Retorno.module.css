@@ -1,0 +1,20 @@
+.salvo {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.falha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+
+.mensagem {
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--vermelho);
+}

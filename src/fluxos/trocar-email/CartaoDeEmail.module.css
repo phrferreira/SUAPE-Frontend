@@ -1,0 +1,45 @@
+.atual {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pendente {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--canto-controle);
+  background: var(--amarelo-claro);
+}
+.pendente p:first-child {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.pendente p:last-child {
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.formulario label {
+  font-size: 16px;
+  font-weight: 600;
+}
+.formulario input {
+  width: 100%;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}

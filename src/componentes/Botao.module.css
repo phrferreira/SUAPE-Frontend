@@ -1,0 +1,88 @@
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: var(--canto-controle);
+  font: 700 18px var(--fonte-texto);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.botao[aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.principal {
+  background: var(--azul);
+  color: var(--branco);
+}
+.principal:hover {
+  background: var(--azul-escuro);
+}
+
+.amarelo {
+  background: var(--marca-texto);
+  color: var(--tinta);
+}
+.amarelo:hover {
+  background: var(--marca-texto-claro);
+}
+
+.secundario {
+  background: var(--branco);
+  color: var(--azul);
+  box-shadow: inset 0 0 0 2px var(--azul);
+}
+.secundario:hover {
+  background: var(--azul-claro);
+}
+
+.tinta {
+  background: var(--tinta);
+  color: var(--branco);
+}
+.tinta:hover {
+  background: var(--tinta-clara);
+}
+
+.perigo {
+  background: var(--vermelho);
+  color: var(--branco);
+}
+.perigo:hover {
+  background: var(--vermelho-escuro);
+}
+
+.acao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 17px var(--fonte-texto);
+  color: var(--azul);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.acao:hover {
+  text-decoration-thickness: 2px;
+}
+
+.acaoPerigo {
+  color: var(--vermelho);
+}
+.acaoTinta {
+  color: var(--tinta);
+}
+.acaoBranca {
+  color: var(--branco);
+}

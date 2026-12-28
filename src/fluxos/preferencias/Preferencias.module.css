@@ -1,0 +1,50 @@
+.blocos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.colunas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.lado,
+.grupos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: min(280px, 100%);
+}
+.lado {
+  flex: 1 1 320px;
+}
+.grupos {
+  flex: 2 1 480px;
+}
+
+.hora {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.apagar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 40px;
+  padding-top: 20px;
+}
+.apagar p {
+  flex: 1 1 380px;
+  min-width: min(260px, 100%);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+  text-wrap: pretty;
+}

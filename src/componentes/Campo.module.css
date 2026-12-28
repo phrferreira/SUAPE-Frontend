@@ -1,0 +1,22 @@
+.campo {
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 2px solid var(--borda-campo);
+  border-radius: var(--canto-controle);
+  background: var(--branco);
+  font: 500 18px var(--fonte-texto);
+  color: var(--tinta);
+}
+
+.campo[aria-invalid='true'] {
+  border-color: var(--vermelho);
+}
+
+.hora {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 600;
+}

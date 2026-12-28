@@ -1,0 +1,64 @@
+.termo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 32px;
+  padding: 20px clamp(20px, 3vw, 32px);
+  border-radius: var(--canto-cartao);
+  background: var(--marca-texto);
+}
+.termo p {
+  flex: 1 1 380px;
+  min-width: min(260px, 100%);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.faixa {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px 40px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--canto-cartao);
+}
+
+.ativo {
+  background: var(--branco);
+}
+.pausado {
+  background: var(--marca-texto);
+}
+.precisa_login {
+  --foco: var(--marca-texto);
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+.textos {
+  flex: 1 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: min(260px, 100%);
+}
+.textos h2 {
+  font: 800 clamp(28px, 3.4vw, 38px) / 1.08 var(--fonte-titulo);
+}
+.textos p {
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.textos .falha {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--vermelho);
+}
+.pausado .falha {
+  color: var(--tinta);
+}

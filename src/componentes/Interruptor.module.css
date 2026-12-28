@@ -1,0 +1,75 @@
+.linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 13px 0;
+  border: 0;
+  border-top: 1px solid var(--linha-cartao);
+  background: none;
+  font: 500 17px var(--fonte-texto);
+  line-height: 1.35;
+  color: var(--tinta);
+  text-align: left;
+  cursor: pointer;
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nomeForte {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.apoio {
+  font-size: 16px;
+  color: var(--texto-suave);
+}
+
+.direita {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trilho {
+  flex: none;
+  display: block;
+  width: 52px;
+  height: 30px;
+  padding: 3px;
+  border-radius: 15px;
+  background: var(--trilho-desligado);
+  transition: background-color 120ms;
+}
+
+.bola {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--branco);
+  transition: transform 120ms;
+}
+
+.linha[aria-checked='true'] .trilho {
+  background: var(--azul);
+}
+.linha[aria-checked='true'] .bola {
+  transform: translateX(22px);
+}
+
+/* No alto contraste do Windows os fundos somem, então as bordas desenham o controle. */
+@media (forced-colors: active) {
+  .trilho,
+  .bola {
+    border: 2px solid ButtonText;
+  }
+}

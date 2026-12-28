@@ -1,0 +1,128 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.cabecalho {
+  --foco: var(--marca-texto);
+  padding: 14px var(--margem-lateral);
+  background: var(--azul);
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 900 26px var(--fonte-titulo);
+  letter-spacing: 0.01em;
+  color: var(--branco);
+  text-decoration: none;
+}
+
+.marca span {
+  margin-left: 2px;
+  padding: 0 5px;
+  background: var(--marca-texto);
+  color: var(--tinta);
+}
+
+.conteudo {
+  flex: 1 0 auto;
+  padding: clamp(32px, 5vw, 64px) var(--margem-lateral) clamp(56px, 7vw, 88px);
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin: 0 auto;
+}
+
+.larga {
+  max-width: 1120px;
+}
+.media {
+  max-width: 860px;
+}
+.estreita {
+  max-width: 720px;
+}
+
+.titulo {
+  font: 900 clamp(38px, 5vw, 60px) / 1.04 var(--fonte-titulo);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.mensagem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 48px 0;
+}
+
+.mensagem p {
+  max-width: 52ch;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+  text-wrap: pretty;
+}
+
+.rodape {
+  --foco: var(--marca-texto);
+  padding: 32px var(--margem-lateral);
+  background: var(--tinta);
+  color: var(--texto-rodape);
+}
+
+.rodape > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 40px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.rodape p {
+  max-width: 56ch;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.rodape a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--branco);
+}
+
+/* Em uma conexão boa a espera nem aparece, então a tela não pisca. */
+.carregando {
+  font-size: 20px;
+  color: var(--texto-suave);
+  animation: aparecer 0s 400ms backwards;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}

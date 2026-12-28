@@ -1,0 +1,23 @@
+.consequencias {
+  border-bottom: 1px solid var(--linha-fundo);
+}
+.consequencias li {
+  padding: 14px 0;
+  border-top: 1px solid var(--linha-fundo);
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.alternativa {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}

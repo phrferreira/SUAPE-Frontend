@@ -1,0 +1,25 @@
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--canto-cartao);
+  background: var(--branco);
+}
+
+.topo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.titulo {
+  font: 700 25px/1.15 var(--fonte-titulo);
+}
+
+.explicacao {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+  text-wrap: pretty;
+}

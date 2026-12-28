@@ -1,0 +1,31 @@
+:root {
+  --azul: #2340c8;
+  --azul-escuro: #1a319e;
+  --azul-claro: #eef1fc;
+  --marca-texto: #ffdf3a;
+  --marca-texto-claro: #ffe970;
+  --tinta: #151a33;
+  --tinta-clara: #2c3357;
+  --fundo: #f3f5fb;
+  --branco: #ffffff;
+  --texto-suave: #474e6b;
+  --texto-exemplo: #565d7a;
+  --amarelo-claro: #fff3b0;
+  --vermelho: #a81e17;
+  --vermelho-escuro: #861510;
+  --borda-campo: #6c7393;
+  --trilho-desligado: #747b99;
+  --linha-fundo: #c9cfe2;
+  --linha-cartao: #dde1ee;
+  --texto-rodape: #dde2f5;
+
+  --fonte-titulo: Gabarito, 'Trebuchet MS', Arial, sans-serif;
+  --fonte-texto: Figtree, 'Segoe UI', Arial, sans-serif;
+
+  --margem-lateral: clamp(20px, 5vw, 64px);
+  --canto-cartao: 14px;
+  --canto-controle: 10px;
+
+  /* Quem fica sobre azul ou tinta troca esta cor, para o foco aparecer em qualquer fundo. */
+  --foco: var(--tinta);
+}

@@ -1,0 +1,67 @@
+.abertura {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.motivo {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.destaque {
+  padding: 18px 20px;
+  border-radius: var(--canto-controle);
+  background: var(--marca-texto);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.itens {
+  border-bottom: 1px solid var(--linha-fundo);
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+  padding: 22px 0;
+  border-top: 1px solid var(--linha-fundo);
+}
+.item h2 {
+  flex: 1 1 200px;
+  font: 700 21px/1.25 var(--fonte-titulo);
+}
+.item p {
+  flex: 999 1 440px;
+  min-width: min(280px, 100%);
+  font-size: 18px;
+  line-height: 1.55;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.item a {
+  color: var(--azul);
+  text-underline-offset: 3px;
+}
+
+.aceite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.aceite p {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+.aceite div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
