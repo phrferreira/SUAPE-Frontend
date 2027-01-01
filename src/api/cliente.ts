@@ -1,6 +1,5 @@
 import type { Cadastro, Mudanca, Termo } from './tipos'
 
-const API = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
 const LIMITE_MS = 20_000
 
 /** Falha de um pedido. `status` 0 quer dizer que a API não respondeu. */
@@ -21,7 +20,7 @@ export function statusDoErro(erro: unknown): number {
 async function pedir(metodo: string, caminho: string, corpo?: unknown): Promise<unknown> {
   let resposta: Response
   try {
-    resposta = await fetch(API + caminho, {
+    resposta = await fetch(caminho, {
       method: metodo,
       credentials: 'include',
       signal: AbortSignal.timeout(LIMITE_MS),
@@ -44,7 +43,8 @@ async function pedir(metodo: string, caminho: string, corpo?: unknown): Promise<
   }
 }
 
-export const buscarTermo = () => pedir('GET', '/termo') as Promise<Termo>
+/** Com /api na frente porque /termo é a tela do site. */
+export const buscarTermo = () => pedir('GET', '/api/termo') as Promise<Termo>
 export const buscarCadastro = () => pedir('GET', '/me') as Promise<Cadastro>
 export const mudarCadastro = (mudanca: Mudanca) => pedir('PATCH', '/me', mudanca) as Promise<Cadastro>
 export const trocarEmail = (email: string) => pedir('POST', '/me/email', { email }) as Promise<Cadastro>
@@ -53,5 +53,5 @@ export const sair = () => pedir('POST', '/auth/logout') as Promise<void>
 
 /** O login é navegação, nunca fetch: use em um link comum. */
 export function enderecoDoLogin(versaoDoTermo?: string): string {
-  return versaoDoTermo ? `${API}/auth/login?termo=${encodeURIComponent(versaoDoTermo)}` : `${API}/auth/login`
+  return versaoDoTermo ? `/auth/login?termo=${encodeURIComponent(versaoDoTermo)}` : '/auth/login'
 }

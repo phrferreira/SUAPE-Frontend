@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(auth/.*|me|me/.*|api/.*|confirmar-email|descadastro)",
+      "headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "0" }]
+    }
+  ],
+  "rewrites": [
+    { "source": "/auth/:rota", "destination": "https://suape-backend.onrender.com/auth/:rota" },
+    { "source": "/me", "destination": "https://suape-backend.onrender.com/me" },
+    { "source": "/me/email", "destination": "https://suape-backend.onrender.com/me/email" },
+    { "source": "/api/termo", "destination": "https://suape-backend.onrender.com/termo" },
+    { "source": "/confirmar-email", "destination": "https://suape-backend.onrender.com/confirmar-email" },
+    { "source": "/descadastro", "destination": "https://suape-backend.onrender.com/descadastro" },
+    { "source": "/((?!assets/|api/).*)", "destination": "/index.html" }
+  ]
+}

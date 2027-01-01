@@ -10,8 +10,8 @@ npm install
 npm run dev
 ```
 
-O site abre em http://localhost:5173 e espera a API em http://localhost:8000. Use sempre `localhost`, e não `127.0.0.1`,
-senão o cookie da sessão não funciona.
+O site abre em http://localhost:5173 e repassa os pedidos para a API em http://localhost:8000. Use sempre `localhost`,
+e não `127.0.0.1`, senão o cookie da sessão não funciona.
 
 Sem o backend, rode em outro terminal `npm run api-simulada`. Ela imita a API na mesma porta e guarda tudo na memória.
 Os endereços para ver cada situação (acesso vencido, termo novo, falhas) estão no começo de `ferramentas/api-simulada.mjs`.
@@ -20,13 +20,22 @@ Os endereços para ver cada situação (acesso vencido, termo novo, falhas) est�
 | --- | --- |
 | `npm test` | Roda os testes |
 | `npm run verificar-tipos` | Confere os tipos |
-| `npm run build` | Gera o site em `dist/`. Precisa de `VITE_API_URL` |
+| `npm run build` | Gera o site em `dist/` |
 
 ## Publicar
 
-- Defina `VITE_API_URL` com o endereço da API. Ela fica pública no site, então não é lugar de segredo.
-- O site e a API precisam ficar no mesmo domínio principal, como `suape.x` e `api.suape.x`, por causa do cookie.
-- A hospedagem precisa entregar o `index.html` para qualquer endereço. Sem isso, atualizar `/preferencias` dá erro 404.
+O cookie da sessão só funciona se o site e a API tiverem o mesmo endereço. Por isso o navegador fala só com o site, na
+Vercel, e o `vercel.json` repassa à API, no Render, as rotas que são dela.
+
+No backend, as duas variáveis usam o endereço do site:
+
+```
+FRONT_URL=https://suape-frontend.vercel.app
+SUAP_REDIRECT_URI=https://suape-frontend.vercel.app/auth/callback
+```
+
+O mesmo `SUAP_REDIRECT_URI` precisa estar cadastrado no aplicativo do SUAP. Se a API mudar de endereço, troque-o no
+`vercel.json`. Uma rota nova da API precisa entrar no `vercel.json` e no `vite.config.ts`.
 
 ## Onde fica cada coisa
 

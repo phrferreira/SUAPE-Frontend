@@ -30,7 +30,7 @@ export interface Pedido {
 export function simularApi(rotas: Record<string, (corpo: any) => Resultado | Promise<Resultado>>): Pedido[] {
   const pedidos: Pedido[] = []
   vi.stubGlobal('fetch', async (endereco: string, opcoes: RequestInit) => {
-    const rota = `${opcoes.method} ${endereco.replace('http://localhost:8000', '')}`
+    const rota = `${opcoes.method} ${endereco}`
     const corpo = opcoes.body ? JSON.parse(opcoes.body as string) : undefined
     pedidos.push({ rota, corpo })
     if (opcoes.credentials !== 'include') throw new Error('Todo pedido precisa levar o cookie')

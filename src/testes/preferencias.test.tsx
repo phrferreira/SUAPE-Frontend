@@ -129,7 +129,7 @@ test('409 recarrega o cadastro e mostra a faixa de acesso vencido', async () => 
   const usuario = abrir('/preferencias')
   await usuario.click(await screen.findByRole('button', { name: 'Pausar avisos' }))
   const entrar = await screen.findByRole('link', { name: 'Entrar com o SUAP' })
-  expect(entrar.getAttribute('href')).toBe('http://localhost:8000/auth/login')
+  expect(entrar.getAttribute('href')).toBe('/auth/login')
   expect(screen.queryByRole('alert')).toBeNull()
 })
 

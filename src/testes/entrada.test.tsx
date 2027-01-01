@@ -5,7 +5,7 @@ import { abrir, criarCadastro, simularApi } from './apoio'
 const comSessao = { 'GET /me': () => ({ status: 200, corpo: criarCadastro() }) }
 const semSessao = { 'GET /me': () => ({ status: 401 }) }
 const termo = {
-  'GET /termo': () => ({ status: 200, corpo: { versao: '2027-01-15', texto: 'Não é oficial. É de estudante.\n\nPara quê: só para avisar.', contato: 'dados@exemplo.org' } }),
+  'GET /api/termo': () => ({ status: 200, corpo: { versao: '2027-01-15', texto: 'Não é oficial. É de estudante.\n\nPara quê: só para avisar.', contato: 'dados@exemplo.org' } }),
 }
 
 test('sem sessão fica na Entrada, e os dois botões levam ao Termo', async () => {
@@ -13,7 +13,7 @@ test('sem sessão fica na Entrada, e os dois botões levam ao Termo', async () =
   abrir('/')
   const botoes = await screen.findAllByRole('link', { name: 'Começar com o SUAP' })
   expect(botoes.map((b) => b.getAttribute('href'))).toEqual(['/termo', '/termo'])
-  expect(screen.getByRole('link', { name: 'Já tenho conta' }).getAttribute('href')).toBe('http://localhost:8000/auth/login')
+  expect(screen.getByRole('link', { name: 'Já tenho conta' }).getAttribute('href')).toBe('/auth/login')
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
 })
 
@@ -61,7 +61,7 @@ test('termo_pendente leva ao aceite, com a versão que veio da API', async () =>
   abrir('/?erro=termo_pendente')
   await screen.findByText('Falta aceitar o termo para entrar.')
   expect(screen.getByRole('link', { name: 'Aceitar e entrar com o SUAP' }).getAttribute('href')).toBe(
-    'http://localhost:8000/auth/login?termo=2027-01-15',
+    '/auth/login?termo=2027-01-15',
   )
   screen.getByRole('heading', { name: 'Para quê' })
   screen.getByText('Só para avisar.')
@@ -70,7 +70,7 @@ test('termo_pendente leva ao aceite, com a versão que veio da API', async () =>
 
 test('se o termo não carrega, não há botão de aceite', async () => {
   let fora = true
-  simularApi({ 'GET /termo': () => (fora ? 'sem_resposta' : termo['GET /termo']()) })
+  simularApi({ 'GET /api/termo': () => (fora ? 'sem_resposta' : termo['GET /api/termo']()) })
   const usuario = abrir('/termo')
   const tentar = await screen.findByRole('button', { name: 'Tentar de novo' })
   expect(screen.queryByText('Aceitar e entrar com o SUAP')).toBeNull()

@@ -1,22 +1,25 @@
 import react from '@vitejs/plugin-react'
-import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
 
-export default defineConfig(({ command, mode }) => {
-  // Sem esta conferência, o site publicado chamaria um endereço errado sem avisar ninguém.
-  if (command === 'build' && !loadEnv(mode, process.cwd()).VITE_API_URL) {
-    throw new Error('Defina VITE_API_URL com o endereço da API antes de gerar o site. Veja o .env.example.')
-  }
+const API = 'http://localhost:8000'
 
-  return {
-    plugins: [react()],
-    // A API só aceita a origem de FRONT_URL, então a porta não pode mudar sozinha.
-    server: { port: 5173, strictPort: true },
-    test: {
-      environment: 'jsdom',
-      env: { VITE_API_URL: 'http://localhost:8000' },
-      setupFiles: './src/testes/preparar.ts',
-      restoreMocks: true,
-    },
-  }
+// O site chama a API pelo próprio endereço, para o cookie da sessão valer nos dois.
+// Em produção, quem repassa é o vercel.json: mantenha as duas listas iguais.
+const repasses = {
+  '^/auth/': API,
+  '^/me(/|\\?|$)': API,
+  '^/api/termo': { target: API, rewrite: (caminho: string) => caminho.replace('/api', '') },
+  '^/(confirmar-email|descadastro)(\\?|$)': API,
+}
+
+export default defineConfig({
+  plugins: [react()],
+  // A API devolve o aluno para FRONT_URL depois do login, então a porta não pode mudar sozinha.
+  server: { port: 5173, strictPort: true, proxy: repasses },
+  preview: { port: 5173, strictPort: true, proxy: repasses },
+  test: {
+    environment: 'jsdom',
+    setupFiles: './src/testes/preparar.ts',
+    restoreMocks: true,
+  },
 })
