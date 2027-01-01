@@ -43,8 +43,8 @@ async function pedir(metodo: string, caminho: string, corpo?: unknown): Promise<
   }
 }
 
-/** Com /api na frente porque /termo é a tela do site. */
-export const buscarTermo = () => pedir('GET', '/api/termo') as Promise<Termo>
+/** Com .json no fim porque /termo é a tela do site. */
+export const buscarTermo = () => pedir('GET', '/termo.json') as Promise<Termo>
 export const buscarCadastro = () => pedir('GET', '/me') as Promise<Cadastro>
 export const mudarCadastro = (mudanca: Mudanca) => pedir('PATCH', '/me', mudanca) as Promise<Cadastro>
 export const trocarEmail = (email: string) => pedir('POST', '/me/email', { email }) as Promise<Cadastro>

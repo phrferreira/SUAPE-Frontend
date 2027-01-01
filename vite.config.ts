@@ -8,7 +8,7 @@ const API = 'http://localhost:8000'
 const repasses = {
   '^/auth/': API,
   '^/me(/|\\?|$)': API,
-  '^/api/termo': { target: API, rewrite: (caminho: string) => caminho.replace('/api', '') },
+  '^/termo\\.json': { target: API, rewrite: () => '/termo' },
   '^/(confirmar-email|descadastro)(\\?|$)': API,
 }
 

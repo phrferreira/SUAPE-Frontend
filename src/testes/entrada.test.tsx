@@ -5,7 +5,7 @@ import { abrir, criarCadastro, simularApi } from './apoio'
 const comSessao = { 'GET /me': () => ({ status: 200, corpo: criarCadastro() }) }
 const semSessao = { 'GET /me': () => ({ status: 401 }) }
 const termo = {
-  'GET /api/termo': () => ({ status: 200, corpo: { versao: '2027-01-15', texto: 'Não é oficial. É de estudante.\n\nPara quê: só para avisar.', contato: 'dados@exemplo.org' } }),
+  'GET /termo.json': () => ({ status: 200, corpo: { versao: '2027-01-15', texto: 'Não é oficial. É de estudante.\n\nPara quê: só para avisar.', contato: 'dados@exemplo.org' } }),
 }
 
 test('sem sessão fica na Entrada, e os dois botões levam ao Termo', async () => {
@@ -70,7 +70,7 @@ test('termo_pendente leva ao aceite, com a versão que veio da API', async () =>
 
 test('se o termo não carrega, não há botão de aceite', async () => {
   let fora = true
-  simularApi({ 'GET /api/termo': () => (fora ? 'sem_resposta' : termo['GET /api/termo']()) })
+  simularApi({ 'GET /termo.json': () => (fora ? 'sem_resposta' : termo['GET /termo.json']()) })
   const usuario = abrir('/termo')
   const tentar = await screen.findByRole('button', { name: 'Tentar de novo' })
   expect(screen.queryByText('Aceitar e entrar com o SUAP')).toBeNull()
